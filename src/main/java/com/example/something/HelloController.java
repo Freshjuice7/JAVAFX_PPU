@@ -45,6 +45,12 @@ public class HelloController {
 
     @FXML
     protected void saveButton() {
+
+        if (rokVydani.getText().isEmpty() || poznamka.getText().isEmpty() || nazevKnihy.getText().isEmpty() || autor.getText().isEmpty() || Integer.parseInt(rokVydani.getText()) > 0 || Integer.parseInt(rokVydani.getText()) < 2027) {
+            return;
+        }
+
+
         try {
             if (!Files.exists(path.getParent())) {
                 Files.createDirectories(path.getParent());
