@@ -20,8 +20,8 @@
   </columnConstraints>
   <rowConstraints>
     <RowConstraints maxHeight="212.79999389648438" minHeight="0.0" prefHeight="98.39999999999999" vgrow="SOMETIMES" />
-    <RowConstraints maxHeight="300.59998474121096" minHeight="0.0" prefHeight="114.40001831054687" vgrow="SOMETIMES" />
-    <RowConstraints maxHeight="200.0" minHeight="10.0" prefHeight="93.40000305175784" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="300.59998474121096" minHeight="0.0" prefHeight="155.99998779296877" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="200.0" minHeight="10.0" prefHeight="44.80001220703127" vgrow="SOMETIMES" />
       <RowConstraints maxHeight="200.0" minHeight="10.0" prefHeight="110.19999694824219" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
@@ -67,10 +67,10 @@
             <Insets />
          </opaqueInsets>
          <children>
-            <TextField />
-            <TextField />
-            <TextField />
-            <TextField />
+            <TextField fx:id="nazevKnihy" />
+            <TextField fx:id="autor" />
+            <TextField fx:id="rokVydani" />
+            <TextField fx:id="poznamka" />
          </children>
          <padding>
             <Insets left="20.0" right="20.0" top="20.0" />
@@ -85,12 +85,12 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="3">
          <children>
-            <Label text="Book saved" />
+            <Label fx:id="ulozeniLabel" text="Book saved" />
          </children>
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
          <children>
-            <Label text="Number of Book" />
+            <Label fx:id="pocetUlozenich" text="Number of Book" />
          </children>
       </HBox>
    </children>
