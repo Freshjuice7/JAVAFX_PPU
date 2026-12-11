@@ -31,14 +31,14 @@
               <menus>
                 <Menu mnemonicParsing="false" text="Soubor">
                   <items>
-                    <MenuItem mnemonicParsing="false" text="Uložit" />
-                        <MenuItem mnemonicParsing="false" text="Vymazat" />
-                        <MenuItem mnemonicParsing="false" text="Konec" />
+                    <MenuItem mnemonicParsing="false" onAction="#saveButton" text="Uložit" />
+                        <MenuItem mnemonicParsing="false" onAction="#cancelButton" text="Vymazat" />
+                        <MenuItem mnemonicParsing="false" onAction="#closeButton" text="Konec" />
                   </items>
                 </Menu>
                 <Menu mnemonicParsing="false" text="Nápověda">
                   <items>
-                    <MenuItem mnemonicParsing="false" text="Zobrazit nápovědu" />
+                    <MenuItem mnemonicParsing="false" onAction="#handleShowAlert" text="Zobrazit nápovědu" />
                   </items>
                 </Menu>
               </menus>
@@ -79,8 +79,8 @@
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
          <children>
             <Button mnemonicParsing="false" onAction="#saveButton" prefHeight="26.0" prefWidth="100.0" text="Uložit" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="100.0" text="Vymazat" />
-            <Button mnemonicParsing="false" prefWidth="100.0" text="Konec" />
+            <Button mnemonicParsing="false" onAction="#cancelButton" prefHeight="26.0" prefWidth="100.0" text="Vymazat" />
+            <Button mnemonicParsing="false" onAction="#closeButton" prefWidth="100.0" text="Konec" />
          </children>
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="3">
