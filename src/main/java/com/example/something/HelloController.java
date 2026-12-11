@@ -40,7 +40,7 @@ public class HelloController {
 
 
     @FXML
-    protected void onHelloButtonClick() {
+    protected void saveButton() {
         try {
             if (!Files.exists(path.getParent())) {
                 Files.createDirectories(path.getParent());
