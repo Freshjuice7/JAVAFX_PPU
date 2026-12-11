@@ -1,6 +1,8 @@
 package com.example.something;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
@@ -47,10 +49,10 @@ public class HelloController {
             }
             try (BufferedWriter writer = Files.newBufferedWriter(path)) {
 
-                writer.write("Název: R.U.R." + nazevKnihy + "\n" +
-                        "Autor: Karel Čapek" + autor + "\n" +
-                        "Rok vydání: 1920" + rokVydani + "\n" +
-                        "Poznámka: Povinná četba." + poznamka + "\n" +
+                writer.write("Název: " + nazevKnihy + "\n" +
+                        "Autor: " + autor + "\n" +
+                        "Rok vydání: " + rokVydani + "\n" +
+                        "Poznámka: " + poznamka + "\n" +
                         "----------------------------");
                 writer.newLine();
 
@@ -62,5 +64,29 @@ public class HelloController {
             System.out.println("Chyba při zápisu do souboru:");
             e.printStackTrace();
         }
+    }
+
+
+    @FXML
+    protected void cancelButton() {
+        nazevKnihy.clear();
+        autor.clear();
+        rokVydani.clear();
+        poznamka.clear();
+        ulozeniLabel.setText("");
+    }
+
+    @FXML
+    protected void handleShowAlert() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Ukončení aplikace");
+        alert.setHeaderText("Ukončení aplikace");
+        alert.setContentText("Pozor, chystáte se zavřit aplikaci Úkolníček. Pokud bylo zavření omyl stistkněte x v pravo nahoře!");
+        alert.showAndWait();
+    }
+
+    @FXML
+    protected void closeButton() {
+        System.exit(0);
     }
 }
