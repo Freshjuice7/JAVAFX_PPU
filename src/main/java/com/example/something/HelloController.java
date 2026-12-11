@@ -9,8 +9,10 @@ import javafx.scene.control.TextField;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -47,7 +49,10 @@ public class HelloController {
             if (!Files.exists(path.getParent())) {
                 Files.createDirectories(path.getParent());
             }
-            try (BufferedWriter writer = Files.newBufferedWriter(path)) {
+            try (BufferedWriter writer = Files.newBufferedWriter(path,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND)) {
 
                 writer.write("Název: " + nazevKnihy.getText() + "\n" +
                         "Autor: " + autor.getText() + "\n" +
@@ -59,6 +64,7 @@ public class HelloController {
                 savedBooks++;
                 pocetUlozenich.setText(Integer.toString(savedBooks));
                 ulozeniLabel.setText("Kniha byla uložena");
+                cancelButton();
             }
         } catch (IOException e) {
             System.out.println("Chyba při zápisu do souboru:");
