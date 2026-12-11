@@ -91,9 +91,9 @@ public class HelloController {
     @FXML
     protected void handleShowAlert() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Ukončení aplikace");
-        alert.setHeaderText("Ukončení aplikace");
-        alert.setContentText("Pozor, chystáte se zavřit aplikaci Úkolníček. Pokud bylo zavření omyl stistkněte x v pravo nahoře!");
+        alert.setTitle("Nápověda");
+        alert.setHeaderText("Aplikace");
+        alert.setContentText("Kuba, Vašek");
         alert.showAndWait();
     }
 
