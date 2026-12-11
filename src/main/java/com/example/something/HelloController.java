@@ -2,13 +2,65 @@ package com.example.something;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Scanner;
+
 
 public class HelloController {
+    static Scanner sc = new Scanner(System.in);
+
+    public static final String RESET = "\u001B[0m";
+    public static final String RED = "\u001B[31m";
+    public static final String GREEN = "\u001B[32m";
+
+    int savedBooks = 0;
+
+    Path path = Path.of("Data", "knihy.txt");
+
     @FXML
-    private Label welcomeText;
+    private TextField nazevKnihy;
+    @FXML
+    private TextField autor;
+    @FXML
+    private TextField rokVydani;
+    @FXML
+    private TextField poznamka;
+    @FXML
+    private Label pocetUlozenich;
+    @FXML
+    private Label ulozeniLabel;
+
+
 
     @FXML
     protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+        try {
+            if (!Files.exists(path.getParent())) {
+                Files.createDirectories(path.getParent());
+            }
+            try (BufferedWriter writer = Files.newBufferedWriter(path)) {
+
+                writer.write("Název: R.U.R." + nazevKnihy + "\n" +
+                        "Autor: Karel Čapek" + autor + "\n" +
+                        "Rok vydání: 1920" + rokVydani + "\n" +
+                        "Poznámka: Povinná četba." + poznamka + "\n" +
+                        "----------------------------");
+                writer.newLine();
+
+                savedBooks++;
+                pocetUlozenich.setText(Integer.toString(savedBooks));
+                ulozeniLabel.setText(GREEN + "Kniha byla uložena");
+            }
+        } catch (IOException e) {
+            System.out.println("Chyba při zápisu do souboru:");
+            e.printStackTrace();
+        }
     }
 }
