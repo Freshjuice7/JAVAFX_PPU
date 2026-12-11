@@ -49,16 +49,16 @@ public class HelloController {
             }
             try (BufferedWriter writer = Files.newBufferedWriter(path)) {
 
-                writer.write("Název: " + nazevKnihy + "\n" +
-                        "Autor: " + autor + "\n" +
-                        "Rok vydání: " + rokVydani + "\n" +
-                        "Poznámka: " + poznamka + "\n" +
+                writer.write("Název: " + nazevKnihy.getText() + "\n" +
+                        "Autor: " + autor.getText() + "\n" +
+                        "Rok vydání: " + rokVydani.getText() + "\n" +
+                        "Poznámka: " + poznamka.getText() + "\n" +
                         "----------------------------");
                 writer.newLine();
 
                 savedBooks++;
                 pocetUlozenich.setText(Integer.toString(savedBooks));
-                ulozeniLabel.setText(GREEN + "Kniha byla uložena");
+                ulozeniLabel.setText("Kniha byla uložena");
             }
         } catch (IOException e) {
             System.out.println("Chyba při zápisu do souboru:");
